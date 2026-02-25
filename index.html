@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="description" content="Gabryelly Colaço Beauty - Estúdio especializado em extensão de cílios, volume brasileiro, egípcio e design de sobrancelhas em Balneário Camboriú.">
+    <meta name="theme-color" content="#030303">
+    
+    <!-- Open Graph para partilhas bonitas nas Redes Sociais -->
+    <meta property="og:title" content="Gabryelly Colaço Beauty | A Arte do Olhar">
+    <meta property="og:description" content="Sinta a exclusividade de um design visagista focado em realçar a sua essência. Luxo, naturalidade e sofisticação em Balneário Camboriú.">
+    <meta property="og:type" content="website">
+
+    <title>Gabryelly Colaço Beauty | A Arte do Olhar</title>
+    
+    <!-- Preconnect para otimização de velocidade das fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome com carregamento otimizado (Preload) -->
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+    
+    <!-- Google Fonts: Playfair (Luxo) e Lato (Leitura limpa) -->
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Lato', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            black: '#030303', 
+                            dark: '#0a0a0a',  
+                            gold: '#BF953F',
+                            text: '#b3b3b3'   
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #030303;
+            color: #ffffff;
+            -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+            /* Máxima nitidez de texto para ecrãs retina */
+            text-rendering: optimizeLegibility;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Gradiente Dourado Premium Metálico */
+        .text-gold-gradient {
+            background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+        }
+
+        .bg-gold-gradient {
+            background: linear-gradient(135deg, #BF953F 0%, #FCF6BA 50%, #B38728 100%);
+        }
+        
+        .border-gold-gradient {
+            border-image: linear-gradient(135deg, #BF953F, #FCF6BA, #B38728) 1;
+        }
+
+        /* Efeitos de Interação (Apenas em ecrãs com rato para evitar bugs em touch) */
+        @media (hover: hover) {
+            .hover-gold-glow:hover {
+                box-shadow: 0 10px 30px -10px rgba(252, 246, 186, 0.3);
+                transform: translateY(-5px);
+            }
+            .group:hover .img-zoom-hover {
+                transform: scale(1.08);
+            }
+        }
+
+        /* Animações Reveal Premium */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px) scale(0.98);
+            transition: opacity 1s cubic-bezier(0.25, 1, 0.5, 1), transform 1s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* Suavização para Mobile */
+        @media (max-width: 768px) {
+            .reveal { transform: translateY(15px) scale(0.98); }
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Delays sequenciais em Desktop */
+        @media (min-width: 768px) {
+            .delay-100 { transition-delay: 100ms; }
+            .delay-200 { transition-delay: 200ms; }
+            .delay-300 { transition-delay: 300ms; }
+        }
+
+        .img-zoom-hover { transition: transform 1.5s cubic-bezier(0.25, 1, 0.5, 1); }
+
+        /* Animação Botão WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50px;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0px 4px 20px rgba(37, 211, 102, 0.4);
+            animation: bounce-subtle 3s infinite;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .whatsapp-float:hover {
+            background-color: #20b858;
+            transform: scale(1.05);
+        }
+
+        @keyframes bounce-subtle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* Accordion FAQ Dinâmico */
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease, opacity 0.5s ease;
+            opacity: 0;
+        }
+        .faq-item.active .faq-answer {
+            max-height: 250px;
+            opacity: 1;
+            padding-top: 1rem;
+        }
+        .faq-item.active .faq-icon { transform: rotate(45deg); }
+
+        /* Scrollbar Premium */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: #030303; }
+        ::-webkit-scrollbar-thumb { background: #BF953F; border-radius: 10px; }
+    </style>
+</head>
+<body class="antialiased selection:bg-[#BF953F] selection:text-black flex flex-col min-h-screen">
+
+    <!-- Header / Navegação -->
+    <header>
+        <nav class="fixed w-full z-50 transition-all duration-300 bg-brand-black/90 backdrop-blur-md border-b border-[#BF953F]/20" id="navbar" aria-label="Menu Principal">
+            <div class="max-w-6xl mx-auto px-5 md:px-6 flex items-center justify-between h-20 md:h-24">
+                
+                <!-- Logo -->
+                <div class="flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)" aria-label="Voltar ao topo">
+                    <i class="fa-solid fa-gem text-gold-gradient text-xl" aria-hidden="true"></i>
+                    <div class="flex flex-col">
+                        <span class="font-serif font-bold text-base md:text-lg tracking-[0.2em] text-white uppercase leading-none">Gabryelly Colaço</span>
+                        <span class="font-serif font-light text-[9px] md:text-[10px] tracking-[0.4em] text-gold-gradient uppercase mt-1">Beauty</span>
+                    </div>
+                </div>
+                
+                <!-- Links Desktop -->
+                <div class="hidden md:flex items-center space-x-10">
+                    <a href="#experiencia" class="text-xs font-sans tracking-[0.15em] uppercase text-brand-text hover:text-white transition-colors">A Experiência</a>
+                    <a href="#servicos" class="text-xs font-sans tracking-[0.15em] uppercase text-brand-text hover:text-white transition-colors">Serviços</a>
+                    <a href="#curso" class="text-xs font-sans tracking-[0.15em] uppercase text-brand-text hover:text-white transition-colors">Formação</a>
+                    <a href="https://wa.me/554797138057?text=Olá! Gostaria de agendar um horário." target="_blank" rel="noopener noreferrer" class="px-8 py-3 bg-gold-gradient text-black rounded-sm text-xs font-bold uppercase tracking-[0.15em] hover:opacity-90 transition-opacity shadow-lg">Agendar</a>
+                </div>
+
+                <!-- Menu Mobile Toggle -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-[#BF953F] p-2 focus:outline-none" aria-label="Abrir menu de navegação" aria-expanded="false">
+                        <i class="fa-solid fa-bars-staggered text-2xl" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Menu Mobile Dropdown -->
+            <div id="mobile-menu" class="hidden md:hidden bg-brand-dark/95 backdrop-blur-xl border-b border-[#BF953F]/30 absolute w-full left-0 top-20 shadow-2xl">
+                <div class="flex flex-col px-6 py-8 space-y-6 text-center">
+                    <a href="#experiencia" class="mobile-link text-sm font-sans tracking-[0.2em] uppercase text-brand-text hover:text-white">A Experiência</a>
+                    <a href="#servicos" class="mobile-link text-sm font-sans tracking-[0.2em] uppercase text-brand-text hover:text-white">Serviços</a>
+                    <a href="#curso" class="mobile-link text-sm font-sans tracking-[0.2em] uppercase text-brand-text hover:text-white">Formação</a>
+                    <a href="#faq" class="mobile-link text-sm font-sans tracking-[0.2em] uppercase text-brand-text hover:text-white">Dúvidas</a>
+                    <a href="https://wa.me/554797138057?text=Olá! Gostaria de agendar um horário." target="_blank" rel="noopener noreferrer" class="mobile-link text-sm font-sans font-bold tracking-[0.2em] uppercase text-gold-gradient pt-4 border-t border-white/5">Agendar</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="flex-grow">
+        
+        <!-- Hero Section -->
+        <section id="inicio" class="relative min-h-screen flex items-center justify-center pt-24 overflow-hidden">
+            <div class="absolute inset-0 z-0">
+                <!-- Imagem inicial carrega instantaneamente -->
+                <img src="https://images.unsplash.com/photo-1512496015851-a1fbaf69289b?q=80&w=1920&auto=format&fit=crop" alt="Mulher com olhar elegante e extensão de cílios" class="w-full h-full object-cover opacity-30 filter grayscale">
+                <div class="absolute inset-0 bg-gradient-to-t from-brand-black via-brand-black/70 to-brand-black/30"></div>
+            </div>
+
+            <div class="relative z-10 max-w-6xl mx-auto px-5 md:px-6 flex flex-col md:flex-row items-center w-full">
+                <div class="md:w-3/5 md:pr-12 text-center md:text-left reveal active"> 
+                    <span class="block text-gold-gradient font-sans tracking-[0.3em] uppercase text-[10px] md:text-xs mb-4 md:mb-6 font-bold">A Arte de Revelar Olhares</span>
+                    <h1 class="font-serif text-4xl sm:text-5xl md:text-7xl font-bold mb-4 md:mb-6 text-white leading-tight">
+                        A verdadeira <span class="italic font-light">beleza</span> <br>mora no <span class="text-gold-gradient">seu olhar.</span>
+                    </h1>
+                    <p class="text-brand-text text-base md:text-lg mb-8 md:mb-10 font-sans font-light leading-relaxed max-w-lg mx-auto md:mx-0">
+                        Sinta a exclusividade de um design visagista focado em realçar a sua essência única. Luxo, naturalidade e sofisticação em cada detalhe.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                        <a href="https://wa.me/554797138057?text=Olá! Gostaria de agendar um horário." target="_blank" rel="noopener noreferrer" class="px-10 py-4 bg-gold-gradient text-black rounded-sm font-sans text-xs tracking-[0.2em] font-bold uppercase hover:opacity-90 transition-opacity text-center shadow-[0_0_20px_rgba(191,149,63,0.3)]">
+                            Agendar Horário
+                        </a>
+                        <a href="#servicos" class="px-10 py-4 border border-[#BF953F] text-[#BF953F] rounded-sm font-sans text-xs tracking-[0.2em] font-bold uppercase hover:bg-white/5 transition-colors text-center">
+                            Ver Catálogo
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="md:w-2/5 mt-16 md:mt-0 hidden md:flex justify-end reveal">
+                    <div class="relative w-64 h-80 lg:w-72 lg:h-96">
+                        <div class="absolute inset-0 border border-[#BF953F] translate-x-4 translate-y-4"></div>
+                        <div class="absolute inset-0 overflow-hidden bg-brand-dark">
+                            <img src="https://images.unsplash.com/photo-1587778082149-bd5b1bf5d3fa?q=80&w=800&auto=format&fit=crop" alt="Detalhe de olhar luxuoso" class="w-full h-full object-cover filter grayscale opacity-80">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experiência -->
+        <section id="experiencia" class="py-24 bg-brand-black border-t border-[#BF953F]/10 text-center">
+            <div class="max-w-4xl mx-auto px-5 reveal">
+                <i class="fa-brands fa-pagelines text-gold-gradient text-3xl mb-6" aria-hidden="true"></i>
+                <h2 class="font-serif text-2xl md:text-5xl font-light text-white mb-6 leading-tight italic">
+                    "Não criamos apenas cílios. <span class="text-gold-gradient font-normal">Esculpimos a sua confiança.</span>"
+                </h2>
+                <p class="text-brand-text font-light text-base md:text-lg max-w-2xl mx-auto">
+                    Utilizamos as técnicas mais avançadas do mercado internacional para garantir fios leves, confortáveis e com uma retenção impecável. Cada olhar é uma obra de arte.
+                </p>
+            </div>
+        </section>
+
+        <!-- Catálogo de Serviços -->
+        <section id="servicos" class="py-24 bg-[#050505]">
+            <div class="max-w-6xl mx-auto px-5">
+                <div class="text-center mb-16 reveal">
+                    <span class="text-[#BF953F] font-sans tracking-[0.2em] uppercase text-[10px] md:text-xs font-bold mb-3 block">Menu de Luxo</span>
+                    <h2 class="font-serif text-3xl md:text-5xl font-bold text-white mb-4">Coleção de <span class="italic font-light text-gold-gradient">Assinaturas</span></h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20">
+                    
+                    <!-- Volume Brasileiro -->
+                    <article class="group relative bg-brand-dark p-1 rounded-sm hover-gold-glow transition-all reveal">
+                        <div class="overflow-hidden h-56 md:h-64 relative bg-black">
+                            <img src="https://images.unsplash.com/photo-1629814552886-905101037dcb?q=80&w=600&auto=format&fit=crop" loading="lazy" alt="Extensão de Cílios Volume Brasileiro" class="w-full h-full object-cover img-zoom-hover filter grayscale group-hover:grayscale-0 opacity-70 group-hover:opacity-100">
+                        </div>
+                        <div class="p-8 flex flex-col flex-1 bg-brand-dark border-t-0 border border-white/5">
+                            <h3 class="font-serif text-2xl font-medium mb-3 text-white">Volume Brasileiro</h3>
+                            <p class="text-brand-text text-sm font-light leading-relaxed mb-6 flex-1">Fios tecnológicos em formato Y que proporcionam um efeito volumoso, aveludado e com extrema leveza.</p>
+                            <div class="flex justify-between items-center border-t border-white/10 pt-5">
+                                <span class="text-gold-gradient font-serif text-xl">R$ 130</span>
+                                <a href="https://wa.me/554797138057?text=Olá! Gostaria de agendar o Volume Brasileiro." target="_blank" rel="noopener noreferrer" class="text-xs uppercase tracking-[0.2em] text-white hover:text-[#BF953F] transition-colors flex items-center gap-2" aria-label="Agendar Volume Brasileiro">Agendar <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Volume Inglês -->
+                    <article class="group relative bg-brand-dark p-1 rounded-sm hover-gold-glow transition-all reveal delay-100">
+                        <div class="overflow-hidden h-56 md:h-64 relative bg-black">
+                            <img src="https://images.unsplash.com/photo-1587778082149-bd5b1bf5d3fa?q=80&w=600&auto=format&fit=crop" loading="lazy" alt="Extensão de Cílios Volume Inglês" class="w-full h-full object-cover img-zoom-hover filter grayscale group-hover:grayscale-0 opacity-70 group-hover:opacity-100">
+                        </div>
+                        <div class="p-8 flex flex-col flex-1 bg-brand-dark border-t-0 border border-white/5">
+                            <h3 class="font-serif text-2xl font-medium mb-3 text-white">Volume Inglês</h3>
+                            <p class="text-brand-text text-sm font-light leading-relaxed mb-6 flex-1">Técnica sofisticada que cria um olhar expressivo e denso, mantendo sempre a saúde dos fios naturais.</p>
+                            <div class="flex justify-between items-center border-t border-white/10 pt-5">
+                                <span class="text-gold-gradient font-serif text-xl">R$ 150</span>
+                                <a href="https://wa.me/554797138057?text=Olá! Gostaria de agendar o Volume Inglês." target="_blank" rel="noopener noreferrer" class="text-xs uppercase tracking-[0.2em] text-white hover:text-[#BF953F] transition-colors flex items-center gap-2" aria-label="Agendar Volume Inglês">Agendar <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Volume 4D -->
+                    <article class="group relative bg-brand-dark p-1 rounded-sm hover-gold-glow transition-all reveal delay-200">
+                        <div class="overflow-hidden h-56 md:h-64 relative bg-black">
+                            <img src="https://images.unsplash.com/photo-1599305090598-fe179d501227?q=80&w=600&auto=format&fit=crop" loading="lazy" alt="Extensão de Cílios Volume 4D" class="w-full h-full object-cover img-zoom-hover filter grayscale group-hover:grayscale-0 opacity-70 group-hover:opacity-100">
+                        </div>
+                        <div class="p-8 flex flex-col flex-1 bg-brand-dark border-t-0 border border-white/5">
+                            <h3 class="font-serif text-2xl font-medium mb-3 text-white">Volume 4D</h3>
+                            <p class="text-brand-text text-sm font-light leading-relaxed mb-6 flex-1">Fios montados em delicados fans 4D para um efeito simétrico, mais preenchido e com um toque extra de glamour.</p>
+                            <div class="flex justify-between items-center border-t border-white/10 pt-5">
+                                <span class="text-gold-gradient font-serif text-xl">R$ 150</span>
+                                <a href="https://wa.me/554797138057?text=Olá! Gostaria de agendar o Volume 4D." target="_blank" rel="noopener noreferrer" class="text-xs uppercase tracking-[0.2em] text-white hover:text-[#BF953F] transition-colors flex items-center gap-2" aria-label="Agendar Volume 4D">Agendar <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Volume Egípcio -->
+                    <article class="group relative bg-brand-dark p-1 rounded-sm hover-gold-glow transition-all reveal">
+                        <div class="overflow-hidden h-56 md:h-64 relative bg-black">
+                            <img src="volume-egipcio.jpg" loading="lazy" alt="Extensão de Cílios Volume Egípcio" class="w-full h-full object-cover img-zoom-hover filter grayscale group-hover:grayscale-0 opacity-70 group-hover:opacity-100">
+                        </div>
+                        <div class="p-8 flex flex-col flex-1 bg-brand-dark border-t-0 border border-white/5">
+                            <h3 class="font-serif text-2xl font-medium mb-3 text-white">Volume Egípcio</h3>
+                            <p class="text-brand-text text-sm font-light leading-relaxed mb-6 flex-1">Fios em formato W que entregam um efeito sedutor, suave e levemente delineado. O clássico sedutor.</p>
+                            <div class="flex justify-between items-center border-t border-white/10 pt-5">
+                                <span class="text-gold-gradient font-serif text-xl">R$ 180</span>
+                                <a href="https://wa.me/554797138057?text=Olá! Gostaria de agendar o Volume Egípcio." target="_blank" rel="noopener noreferrer" class="text-xs uppercase tracking-[0.2em] text-white hover:text-[#BF953F] transition-colors flex items-center gap-2" aria-label="Agendar Volume Egípcio">Agendar <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Volume Castanho -->
+                    <article class="group relative bg-brand-dark p-1 rounded-sm hover-gold-glow transition-all reveal delay-100">
+                        <div class="overflow-hidden h-56 md:h-64 relative bg-black">
+                            <img src="https://images.unsplash.com/photo-1596704017254-9b121068fb31?q=80&w=600&auto=format&fit=crop" loading="lazy" alt="Extensão de Cílios Volume Castanho" class="w-full h-full object-cover img-zoom-hover filter grayscale group-hover:grayscale-0 opacity-70 group-hover:opacity-100">
+                        </div>
+                        <div class="p-8 flex flex-col flex-1 bg-brand-dark border-t-0 border border-white/5">
+                            <h3 class="font-serif text-2xl font-medium mb-3 text-white">Volume Castanho</h3>
+                            <p class="text-brand-text text-sm font-light leading-relaxed mb-6 flex-1">Elegância em tons quentes. Fios acastanhados para um acabamento suave, natural e inconfundível.</p>
+                            <div class="flex justify-between items-center border-t border-white/10 pt-5">
+                                <span class="text-gold-gradient font-serif text-xl">R$ 200</span>
+                                <a href="https://wa.me/554797138057?text=Olá! Gostaria de agendar o Volume Castanho." target="_blank" rel="noopener noreferrer" class="text-xs uppercase tracking-[0.2em] text-white hover:text-[#BF953F] transition-colors flex items-center gap-2" aria-label="Agendar Volume Castanho">Agendar <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Mega Brasileiro -->
+                    <article class="group relative bg-brand-dark p-1 rounded-sm hover-gold-glow transition-all reveal delay-200">
+                        <div class="overflow-hidden h-56 md:h-64 relative bg-black">
+                            <img src="https://images.unsplash.com/photo-1629814696209-4f4faf2ab874?q=80&w=600&auto=format&fit=crop" loading="lazy" alt="Extensão de Cílios Mega Brasileiro" class="w-full h-full object-cover img-zoom-hover filter grayscale group-hover:grayscale-0 opacity-70 group-hover:opacity-100">
+                        </div>
+                        <div class="p-8 flex flex-col flex-1 bg-brand-dark border-t-0 border border-white/5">
+                            <h3 class="font-serif text-2xl font-medium mb-3 text-white">Mega Brasileiro</h3>
+                            <p class="text-brand-text text-sm font-light leading-relaxed mb-6 flex-1">A evolução do Brasileiro. Fios tecnológicos aplicados em altíssima densidade para um olhar preenchido e dramático.</p>
+                            <div class="flex justify-between items-center border-t border-white/10 pt-5">
+                                <span class="text-gold-gradient font-serif text-xl">R$ 150</span>
+                                <a href="https://wa.me/554797138057?text=Olá! Gostaria de agendar o Mega Brasileiro." target="_blank" rel="noopener noreferrer" class="text-xs uppercase tracking-[0.2em] text-white hover:text-[#BF953F] transition-colors flex items-center gap-2" aria-label="Agendar Mega Brasileiro">Agendar <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Volume Super Luxo -->
+                    <article class="group relative bg-brand-dark p-1 rounded-sm hover-gold-glow transition-all reveal">
+                        <div class="overflow-hidden h-56 md:h-64 relative bg-black">
+                            <img src="https://images.unsplash.com/photo-1512496015851-a1fbaf69289b?q=80&w=600&auto=format&fit=crop" loading="lazy" alt="Extensão de Cílios Volume Super Luxo" class="w-full h-full object-cover img-zoom-hover filter grayscale group-hover:grayscale-0 opacity-70 group-hover:opacity-100">
+                        </div>
+                        <div class="p-8 flex flex-col flex-1 bg-brand-dark border-t-0 border border-white/5">
+                            <h3 class="font-serif text-2xl font-medium mb-3 text-white">Volume Super Luxo</h3>
+                            <p class="text-brand-text text-sm font-light leading-relaxed mb-6 flex-1">A escolha definitiva para máxima densidade. Um olhar extremamente marcante, luxuoso e dramático.</p>
+                            <div class="flex justify-between items-center border-t border-white/10 pt-5">
+                                <span class="text-gold-gradient font-serif text-xl">R$ 200</span>
+                                <a href="https://wa.me/554797138057?text=Olá! Gostaria de agendar o Volume Super Luxo." target="_blank" rel="noopener noreferrer" class="text-xs uppercase tracking-[0.2em] text-white hover:text-[#BF953F] transition-colors flex items-center gap-2" aria-label="Agendar Volume Super Luxo">Agendar <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Outros Serviços -->
+                    <article class="group relative bg-brand-dark p-1 rounded-sm hover-gold-glow transition-all reveal delay-100">
+                        <div class="overflow-hidden h-56 md:h-64 relative bg-black">
+                            <img src="https://images.unsplash.com/photo-1516975080661-460d3d639b5b?q=80&w=600&auto=format&fit=crop" loading="lazy" alt="Lash Lifting e Brow Lamination" class="w-full h-full object-cover img-zoom-hover filter grayscale group-hover:grayscale-0 opacity-70 group-hover:opacity-100">
+                        </div>
+                        <div class="p-8 flex flex-col flex-1 bg-brand-dark border-t-0 border border-white/5">
+                            <h3 class="font-serif text-2xl font-medium mb-3 text-white">Lifting & Brows</h3>
+                            <p class="text-brand-text text-sm font-light leading-relaxed mb-6 flex-1"><strong class="text-gold-gradient">Lash Lifting (R$ 100):</strong> Curvatura e alongamento dos fios naturais. <br><strong class="text-gold-gradient mt-1 block">Brow Lamination (R$ 100):</strong> Alinhamento duradouro para as sobrancelhas.</p>
+                            <div class="flex justify-between items-center border-t border-white/10 pt-5">
+                                <span class="text-gold-gradient font-serif text-xl">R$ 100 <span class="text-xs font-sans text-brand-text tracking-widest uppercase">cada</span></span>
+                                <a href="https://wa.me/554797138057?text=Olá! Gostaria de agendar um Tratamento Natural (Lifting/Brows)." target="_blank" rel="noopener noreferrer" class="text-xs uppercase tracking-[0.2em] text-white hover:text-[#BF953F] transition-colors flex items-center gap-2" aria-label="Agendar Tratamento Natural">Agendar <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Tabela Simétrica de Manutenções -->
+                <div class="max-w-5xl mx-auto border border-[#BF953F]/30 bg-gradient-to-b from-[#0a0a0a] to-[#030303] p-10 md:p-16 reveal relative rounded-sm">
+                    <div class="text-center mb-10">
+                        <i class="fa-solid fa-crown text-gold-gradient text-2xl mb-4" aria-hidden="true"></i>
+                        <h3 class="font-serif text-3xl font-light text-white">Valores de Manutenção</h3>
+                        <p class="text-[10px] text-brand-text uppercase tracking-[0.2em] mt-2">Até 20 dias após o procedimento</p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-4">
+                        <!-- Coluna Esquerda -->
+                        <ul class="space-y-4 font-sans text-sm font-light text-brand-text">
+                            <li class="flex justify-between border-b border-white/10 pb-3"><span>Volume Brasileiro</span> <span class="text-white font-medium">R$ 100</span></li>
+                            <li class="flex justify-between border-b border-white/10 pb-3"><span>Volume Inglês</span> <span class="text-white font-medium">R$ 120</span></li>
+                            <li class="flex justify-between border-b border-white/10 pb-3"><span>Volume 4D</span> <span class="text-white font-medium">R$ 120</span></li>
+                            <li class="flex justify-between border-b border-white/10 pb-3"><span>Mega Brasileiro</span> <span class="text-white font-medium">R$ 120</span></li>
+                        </ul>
+                        
+                        <!-- Coluna Direita -->
+                        <ul class="space-y-4 font-sans text-sm font-light text-brand-text">
+                            <li class="flex justify-between border-b border-white/10 pb-3"><span>Volume Egípcio</span> <span class="text-white font-medium">R$ 130</span></li>
+                            <li class="flex justify-between border-b border-white/10 pb-3"><span>Volume Castanho</span> <span class="text-white font-medium">R$ 130</span></li>
+                            <li class="flex justify-between border-b border-white/10 pb-3"><span>Volume Super Luxo</span> <span class="text-white font-medium">R$ 130</span></li>
+                            <li class="flex justify-between border-b border-white/10 pb-3"><span class="text-[#BF953F]">Remoção (com nova colocação)</span> <span class="text-white font-medium">R$ 30</span></li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Extra: Apenas Remoção -->
+                    <div class="mt-6 text-center">
+                        <span class="text-xs font-sans text-brand-text"><span class="text-[#BF953F]">Apenas Remoção (Sem colocação):</span> <span class="text-white font-medium">R$ 70</span></span>
+                    </div>
+
+                    <div class="mt-10 p-4 bg-white/5 border-l-2 border-[#BF953F] text-[10px] uppercase tracking-wider text-brand-text text-center">
+                        Agendamentos validados exclusivamente mediante pagamento de sinal.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção: Formação (Curso) -->
+        <section id="curso" class="py-24 bg-brand-black">
+            <div class="max-w-6xl mx-auto px-5 md:px-6">
+                <div class="flex flex-col lg:flex-row items-center gap-12 md:gap-16">
+                    
+                    <div class="w-full lg:w-1/2 reveal">
+                        <div class="relative w-full aspect-[4/5] md:max-w-md mx-auto float-subtle">
+                            <div class="absolute inset-0 border border-[#BF953F]/40 translate-x-3 translate-y-3 md:translate-x-4 md:translate-y-4"></div>
+                            <div class="absolute inset-0 overflow-hidden bg-brand-dark">
+                                <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?q=80&w=800&auto=format&fit=crop" loading="lazy" alt="Formação VIP em Cílios" class="w-full h-full object-cover filter grayscale contrast-125 opacity-80">
+                            </div>
+                            
+                            <div class="absolute -bottom-4 -left-4 md:-bottom-6 md:-left-6 bg-gold-gradient p-4 md:p-6 shadow-2xl max-w-[160px] md:max-w-[200px]">
+                                <i class="fa-solid fa-star text-black text-xl md:text-2xl mb-2" aria-hidden="true"></i>
+                                <p class="font-serif font-bold text-black text-base md:text-lg leading-tight mb-1">Formação de Excelência</p>
+                                <p class="text-[9px] md:text-[10px] text-black/80 uppercase tracking-widest font-bold">Certificado & Apostila</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="w-full lg:w-1/2 reveal delay-200 mt-6 lg:mt-0">
+                        <span class="text-[#BF953F] font-sans tracking-[0.2em] uppercase text-[10px] md:text-xs font-bold mb-3 md:mb-4 block">A Sua Nova Carreira</span>
+                        <h2 class="font-serif text-3xl md:text-5xl font-light text-white mb-4 md:mb-6 leading-tight">Masterclass <br><span class="font-bold text-gold-gradient">Lash de Sucesso</span></h2>
+                        
+                        <p class="text-brand-text font-light mb-6 md:mb-8 leading-relaxed text-sm md:text-lg">
+                            Ensino focado na arquitetura do olhar. Domine desde a biossegurança e química dos adesivos, até ao mapeamento visagista avançado.
+                        </p>
+
+                        <ul class="space-y-4 md:space-y-6 mb-8 md:mb-12">
+                            <li class="flex items-start gap-4">
+                                <div class="mt-1 w-1.5 h-1.5 rounded-full bg-[#BF953F] flex-shrink-0"></div>
+                                <p class="text-sm text-brand-text font-light"><strong class="text-white font-medium">Fundamentos & Biossegurança:</strong> Teoria completa por trás da saúde ocular e assepsia.</p>
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <div class="mt-1 w-1.5 h-1.5 rounded-full bg-[#BF953F] flex-shrink-0"></div>
+                                <p class="text-sm text-brand-text font-light"><strong class="text-white font-medium">Visagismo e Mapping:</strong> Aprenda a esculpir os estilos Gatinho, Boneca e Esquilo.</p>
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <div class="mt-1 w-1.5 h-1.5 rounded-full bg-[#BF953F] flex-shrink-0"></div>
+                                <p class="text-sm text-brand-text font-light"><strong class="text-white font-medium">Prática VIP:</strong> Isolamento impecável aplicado passo a passo em modelo real.</p>
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <div class="mt-1 w-1.5 h-1.5 rounded-full bg-[#BF953F] flex-shrink-0"></div>
+                                <p class="text-sm text-brand-text font-light"><strong class="text-white font-medium">Gestão & Marketing:</strong> Estratégias de fotografia, precificação e posicionamento.</p>
+                            </li>
+                        </ul>
+
+                        <a href="https://wa.me/554797138057?text=Olá! Desejo transformar a minha carreira com a Masterclass Lash de Sucesso." target="_blank" rel="noopener noreferrer" class="inline-block px-8 md:px-10 py-4 border border-[#BF953F] text-[#BF953F] font-sans text-[10px] md:text-xs tracking-[0.2em] font-bold uppercase hover:bg-gold-gradient hover:text-black transition-colors shadow-[0_0_15px_rgba(191,149,63,0.1)] w-full text-center sm:w-auto">
+                            Reservar a Minha Vaga
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ - Perguntas Frequentes -->
+        <section id="faq" class="py-24 bg-[#050505] border-t border-white/5">
+            <div class="max-w-3xl mx-auto px-5 reveal">
+                <div class="text-center mb-12">
+                    <span class="text-[#BF953F] font-sans tracking-[0.2em] uppercase text-[10px] md:text-xs font-bold mb-3 block">Dúvidas Frequentes</span>
+                    <h2 class="font-serif text-3xl md:text-4xl font-bold text-white">O que precisa <span class="italic font-light text-gold-gradient">saber</span></h2>
+                </div>
+                <div class="space-y-4">
+                    
+                    <button class="faq-item w-full text-left bg-brand-dark border border-white/10 rounded-lg p-6 cursor-pointer hover:border-[#BF953F]/50 transition-colors focus:outline-none focus:ring-1 focus:ring-[#BF953F]" aria-expanded="false">
+                        <div class="flex justify-between items-center">
+                            <h4 class="font-sans text-sm md:text-base text-white">A extensão danifica os fios naturais?</h4>
+                            <i class="fa-solid fa-plus text-[#BF953F] faq-icon" aria-hidden="true"></i>
+                        </div>
+                        <div class="faq-answer text-brand-text text-sm font-light">
+                            Não. Quando aplicada corretamente por um profissional, respeitando o peso e isolamento adequados, os seus cílios naturais mantêm-se 100% saudáveis.
+                        </div>
+                    </button>
+
+                    <button class="faq-item w-full text-left bg-brand-dark border border-white/10 rounded-lg p-6 cursor-pointer hover:border-[#BF953F]/50 transition-colors focus:outline-none focus:ring-1 focus:ring-[#BF953F]" aria-expanded="false">
+                        <div class="flex justify-between items-center">
+                            <h4 class="font-sans text-sm md:text-base text-white">Quanto tempo dura o procedimento?</h4>
+                            <i class="fa-solid fa-plus text-[#BF953F] faq-icon" aria-hidden="true"></i>
+                        </div>
+                        <div class="faq-answer text-brand-text text-sm font-light">
+                            A aplicação completa leva em média 1h30m a 2h. É um momento concebido para o seu relaxamento total.
+                        </div>
+                    </button>
+
+                    <button class="faq-item w-full text-left bg-brand-dark border border-white/10 rounded-lg p-6 cursor-pointer hover:border-[#BF953F]/50 transition-colors focus:outline-none focus:ring-1 focus:ring-[#BF953F]" aria-expanded="false">
+                        <div class="flex justify-between items-center">
+                            <h4 class="font-sans text-sm md:text-base text-white">Posso usar máscara de cílios?</h4>
+                            <i class="fa-solid fa-plus text-[#BF953F] faq-icon" aria-hidden="true"></i>
+                        </div>
+                        <div class="faq-answer text-brand-text text-sm font-light">
+                            Não é recomendado. A máscara fecha os leques volumosos e danifica a retenção da cola. Mas acredite: com as nossas extensões, nunca mais voltará a precisar dela!
+                        </div>
+                    </button>
+                    
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Rodapé -->
+    <footer id="contato" class="bg-black pt-24 pb-12 border-t border-[#BF953F]/20">
+        <div class="max-w-6xl mx-auto px-5 grid grid-cols-1 md:grid-cols-3 gap-16 mb-20 reveal">
+            <div>
+                <div class="flex items-center gap-3 mb-6">
+                    <i class="fa-solid fa-gem text-gold-gradient text-2xl" aria-hidden="true"></i>
+                    <div class="flex flex-col">
+                        <span class="font-serif font-bold text-xl tracking-[0.2em] text-white uppercase leading-none">Gabryelly Colaço</span>
+                        <span class="font-serif font-light text-xs tracking-[0.4em] text-gold-gradient uppercase mt-1">Beauty</span>
+                    </div>
+                </div>
+                <p class="text-sm font-light text-brand-text leading-relaxed">
+                    Revelando a arte escondida em cada olhar através de educação de excelência e serviços de altíssimo padrão.
+                </p>
+            </div>
+            <div>
+                <h4 class="font-sans font-bold uppercase tracking-[0.15em] text-xs mb-8 text-white">Concierge</h4>
+                <ul class="space-y-4 text-sm font-light text-brand-text">
+                    <li><a href="https://wa.me/554797138057?text=Olá! Gostaria de falar com o atendimento." target="_blank" rel="noopener noreferrer" class="hover:text-[#BF953F] flex items-center gap-4 transition-colors"><i class="fa-brands fa-whatsapp text-lg" aria-hidden="true"></i> (47) 9713-8057</a></li>
+                    <li><a href="https://mail.google.com/mail/?view=cm&fs=1&to=gabryellycolacodossantos@gmail.com" target="_blank" rel="noopener noreferrer" class="hover:text-[#BF953F] flex items-center gap-4 break-all transition-colors"><i class="fa-solid fa-envelope text-lg" aria-hidden="true"></i> gabryellycolacodossantos@gmail.com</a></li>
+                    <li class="flex items-start gap-4"><i class="fa-solid fa-location-dot text-lg mt-1" aria-hidden="true"></i> <span>Rua 1500, n 990, sala 2<br>Centro, Balneário Camboriú - SC</span></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-sans font-bold uppercase tracking-[0.15em] text-xs mb-8 text-white">Redes Sociais</h4>
+                <div class="flex gap-5">
+                    <a href="https://www.instagram.com/gabycolaco.beauty?igsh=NDQzZnU0bGw1dnlz&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Aceder ao Instagram" class="w-12 h-12 border border-[#BF953F]/30 rounded-full flex items-center justify-center text-white hover:bg-gold-gradient hover:text-black transition-all"><i class="fa-brands fa-instagram text-lg" aria-hidden="true"></i></a>
+                    <a href="https://www.facebook.com/share/1HUoqcUPMa/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Aceder ao Facebook" class="w-12 h-12 border border-[#BF953F]/30 rounded-full flex items-center justify-center text-white hover:bg-gold-gradient hover:text-black transition-all"><i class="fa-brands fa-facebook-f text-lg" aria-hidden="true"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="text-center pt-10 border-t border-white/5 px-5">
+            <p class="text-[10px] font-light text-brand-text uppercase tracking-widest">&copy; 2026 Gabryelly Colaço Beauty. Design Premium para Estética.</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Flutuante -->
+    <a href="https://wa.me/554797138057?text=Olá! Gostaria de tirar uma dúvida sobre os seus serviços." target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="Falar connosco no WhatsApp">
+        <i class="fa-brands fa-whatsapp text-3xl" aria-hidden="true"></i>
+    </a>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Lógica do Menu Mobile com acessibilidade
+            const menuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            menuBtn.addEventListener('click', () => {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                mobileMenu.classList.toggle('hidden');
+                menuBtn.setAttribute('aria-expanded', !isHidden);
+            });
+
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    menuBtn.setAttribute('aria-expanded', 'false');
+                });
+            });
+
+            // Lógica do FAQ com acessibilidade
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    this.classList.toggle('active');
+                    const isExpanded = this.classList.contains('active');
+                    this.setAttribute('aria-expanded', isExpanded);
+                });
+            });
+
+            // Intersection Observer para animações suaves
+            const observerOptions = {
+                root: null, 
+                rootMargin: '0px 0px -30px 0px', 
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target); // Para de observar após animar para melhorar performance
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
